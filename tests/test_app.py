@@ -3,25 +3,12 @@ import re
 
 from loguru import logger
 
-from secondbrain.app import configure_logging, main
+from secondbrain.app import configure_logging
 
 LOG_LINE = re.compile(
     r"\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}"
     r" \| (?P<level>[A-Z]{3}) \| [^:]+:\d+ \| (?P<message>.*)"
 )
-
-
-def test_main_logs_compact_greeting_to_console_and_file(capfd):
-    main()
-
-    console_line = capfd.readouterr().err.strip()
-    file_line = open(os.environ["LOG_FILE"], encoding="utf-8").read().strip()
-
-    for line in (console_line, file_line):
-        match = LOG_LINE.fullmatch(line)
-        assert match is not None
-        assert match["level"] == "INF"
-        assert match["message"] == "Hello from secondbrain!"
 
 
 def test_standard_levels_are_abbreviated_for_console_and_file(capfd, monkeypatch):

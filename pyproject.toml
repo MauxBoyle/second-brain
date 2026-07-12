@@ -8,9 +8,14 @@ version = "0.0.1"
 description = "A Python application."
 readme = "README.md"
 requires-python = ">=3.13"
-dependencies = ["loguru"]
+dependencies = [
+    "click>=8.4.2",
+    "loguru",
+    "python-dotenv>=1.2.2",
+]
 
 [project.scripts]
+second_brain = "secondbrain.app:main"
 secondbrain = "secondbrain.app:main"
 
 [dependency-groups]
