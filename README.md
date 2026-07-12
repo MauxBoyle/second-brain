@@ -37,6 +37,16 @@ uv run python -m secondbrain
 
 `uv run --env-file .env` loads the development environment explicitly; environment files are not loaded automatically.
 
+Console and file logs use a compact format with second-precision timestamps:
+
+```text
+2026-07-11 14:03:09 | INF | app.py:56 | Hello from secondbrain!
+```
+
+Standard levels are abbreviated as `TRC`, `DBG`, `INF`, `SUC`, `WRN`, `ERR`,
+and `CRT`. The console uses `LOG_LEVEL`; the file keeps all messages at `DEBUG`
+or above and rotates at 50 KB while retaining one rotated file.
+
 ## Testing
 
 Run tests:
